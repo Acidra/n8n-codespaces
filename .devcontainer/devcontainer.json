@@ -1,0 +1,15 @@
+{
+  "name": "n8n en Codespaces",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [5678],
+  "portsAttributes": {
+    "5678": {
+      "label": "n8n",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "postCreateCommand": "docker volume create n8n_data || true && export EDITOR_BASE_URL=\"https://${CODESPACE_NAME}-5678.app.github.dev\" && docker run -d --name n8n -p 5678:5678 -e N8N_EDITOR_BASE_URL=$EDITOR_BASE_URL -e GENERIC_TIMEZONE=Europe/Madrid -e TZ=Europe/Madrid -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -e N8N_RUNNERS_ENABLED=true -e N8N_ENCRYPTION_KEY=$(openssl rand -hex 32) -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n:latest"
+}
